@@ -1,0 +1,47 @@
+<!--{"title": "Your basket | Fresh Breath Direct", "description": "Your Fresh Breath Direct basket.", "nav": "basket", "main": "basket-page"}-->
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-current="page">Basket</span></nav>
+    <h1 class="display">Your basket</h1>
+
+    <div class="b-empty" data-basket-empty hidden>
+      <img src="../shared/img/web/buddy-zen.webp" alt="" aria-hidden="true">
+      <h2 class="display">Nothing in here yet</h2>
+      <p>Your basket is empty. Buddy is very calm about it.</p>
+      <a class="btn btn-cyan" href="shop.html">Shop the range</a>
+    </div>
+
+    <div class="basket-grid" data-basket-full hidden>
+      <div>
+        <ul class="b-lines" data-basket-lines aria-label="Items in your basket"></ul>
+        <a class="b-back" href="shop.html">Keep shopping</a>
+      </div>
+      <aside class="summary" aria-label="Order summary">
+        <h2>Order summary</h2>
+        <div class="club-nudge" data-club-nudge>
+          <img src="../shared/img/web/buddy-thumbs.webp" alt="" aria-hidden="true">
+          <p>First order? <a href="#club">Join Buddy's Fresh Club</a> for 10% off.</p>
+        </div>
+        <div class="sum-row"><span>Subtotal</span><span data-sum-sub>£0.00</span></div>
+        <div class="sum-row sum-discount" data-sum-discount-row hidden><span>Fresh Club 10% off</span><span data-sum-discount>−£0.00</span></div>
+        <div class="sum-row"><span>Delivery</span><span>Calculated at checkout</span></div>
+        <div class="sum-row sum-total"><span>Total</span><span data-sum-total>£0.00</span></div>
+        <form class="code-form" data-code-form>
+          <label class="sr-only" for="code">Discount code</label>
+          <input id="code" name="code" type="text" autocomplete="off" placeholder="Discount code">
+          <button class="btn btn-indigo" type="submit">Apply</button>
+        </form>
+        <p class="code-msg" data-code-msg aria-live="polite"></p>
+        <a class="btn btn-cyan btn-checkout" href="#" data-soon="Secure checkout">Checkout</a>
+        <p class="sum-note">Secure checkout. Packed and dispatched from Huntingdon.</p>
+      </aside>
+    </div>
+  </div>
+
+  <section class="related">
+    <div class="wrap">
+      <h2 class="display">Add a little extra</h2>
+<!--shelf:strips-mint,tube-straw,spray,kit-->
+    </div>
+  </section>
+
+<!--club-->

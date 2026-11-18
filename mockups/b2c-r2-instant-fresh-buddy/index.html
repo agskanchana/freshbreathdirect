@@ -9,11 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/mockup.css">
-<link rel="stylesheet" href="../b2c-1-instant-fresh/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-mockup="r2">
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -28,34 +26,35 @@
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.8c0-.5.2-.8.5-.8z" fill="currentColor"/></symbol>
 </svg>
 
-<div class="ticker" aria-label="Product promises">
+<a class="skip" href="#top">Skip to content</a>
+<div class="ticker" aria-label="Offers and product promises">
   <div class="ticker-track">
-    <span>Sugar free</span><span>No chewing</span><span>Alcohol free</span><span>Keto friendly</span><span>Halal</span><span>Fast UK dispatch</span>
-    <span aria-hidden="true">Sugar free</span><span aria-hidden="true">No chewing</span><span aria-hidden="true">Alcohol free</span><span aria-hidden="true">Keto friendly</span><span aria-hidden="true">Halal</span><span aria-hidden="true">Fast UK dispatch</span>
+    <span>10% off your first order</span><span>Sugar free</span><span>No chewing</span><span>Alcohol free</span><span>Keto friendly</span><span>Halal</span><span>Fast UK dispatch</span>
+    <span aria-hidden="true">10% off your first order</span><span aria-hidden="true">Sugar free</span><span aria-hidden="true">No chewing</span><span aria-hidden="true">Alcohol free</span><span aria-hidden="true">Keto friendly</span><span aria-hidden="true">Halal</span><span aria-hidden="true">Fast UK dispatch</span>
   </div>
 </div>
 
 <header class="site-header">
   <div class="wrap header-row">
     <button class="icon-btn menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
-    <a class="logo" href="#top" aria-label="Fresh Breath Direct home"><img src="../shared/img/brand/logo.png" alt="Fresh Breath Direct, experts in PaperMints" width="925" height="366"></a>
+    <a class="logo" href="index.html" aria-label="Fresh Breath Direct home"><img src="../shared/img/brand/logo.png" alt="Fresh Breath Direct, experts in PaperMints" width="925" height="366"></a>
     <nav id="main-nav" class="main-nav" aria-label="Main">
-      <a href="#shop">Shop all</a>
-      <a href="#shop">CoolCaps</a>
-      <a href="#strips">Strips</a>
-      <a href="#shop">Mouth Spray</a>
-      <a href="#quiz">Find your fresh</a>
-      <a href="#trade" class="nav-trade">Trade accounts</a>
+      <a href="shop.html">Shop all</a>
+      <a href="shop.html?cat=caps">CoolCaps</a>
+      <a href="shop.html?cat=strips">Strips</a>
+      <a href="product-mouth-spray.html">Mouth Spray</a>
+      <a href="index.html#quiz">Find your fresh</a>
+      <a href="index.html#trade" class="nav-trade">Trade accounts</a>
     </nav>
     <div class="header-tools">
-      <a class="icon-btn hide-sm" href="#" aria-label="Search"><svg><use href="#i-search"/></svg></a>
-      <a class="icon-btn hide-sm" href="#" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
-      <a class="icon-btn basket" href="#" aria-label="Basket"><svg><use href="#i-bag"/></svg><span class="count" data-basket-count hidden>0</span></a>
+      <a class="icon-btn hide-sm" href="shop.html" aria-label="Search the shop"><svg><use href="#i-search"/></svg></a>
+      <a class="icon-btn hide-sm" href="#" data-soon="Customer accounts" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
+      <a class="icon-btn basket" href="basket.html" aria-label="Basket"><svg><use href="#i-bag"/></svg><span class="count" data-basket-count hidden>0</span></a>
     </div>
   </div>
 </header>
 
-<main id="top">
+<main id="top" class="home">
   <section class="hero hero-r2">
     <div class="hero-slab" aria-hidden="true"></div>
     <div class="wrap hero-grid">
@@ -105,44 +104,44 @@
       </div>
       <div class="shelf">
         <article class="product" data-type="caps">
-          <div class="p-tile"><img src="../shared/img/picflow/pack-tube-mint.webp" alt="PaperMints CoolCaps Mint tube of 18 pearls" loading="lazy"><span class="price-sticker">£2.25</span></div>
-          <h3>CoolCaps Mint</h3><p>Tube of 18 pearls. Strong peppermint.</p>
-          <button class="btn btn-indigo" data-add="CoolCaps Mint, tube of 18" data-img="../shared/img/picflow/pack-tube-mint.webp">Add to basket</button>
+          <a class="p-link" href="product-coolcaps-mint.html"><div class="p-tile"><img src="../shared/img/picflow/pack-tube-mint.webp" alt="PaperMints CoolCaps Mint tube of 18 pearls" loading="lazy"><span class="price-sticker">£2.25</span></div><h3>CoolCaps Mint</h3></a>
+          <p>Tube of 18 pearls. Strong peppermint.</p>
+          <button class="btn btn-indigo" type="button" data-add="tube-mint">Add to basket</button>
         </article>
         <article class="product" data-type="caps">
-          <div class="p-tile"><img src="../shared/img/picflow/pack-tin.webp" alt="PaperMints CoolCaps slide-open tin of 40 pearls" loading="lazy"><span class="price-sticker">£4.48</span><span class="flag">Best seller</span></div>
-          <h3>CoolCaps Tin</h3><p>40 pearls. Slide it open, one at a time.</p>
-          <button class="btn btn-indigo" data-add="CoolCaps Tin, 40 pearls" data-img="../shared/img/picflow/pack-tin.webp">Add to basket</button>
+          <a class="p-link" href="product-coolcaps-tin.html"><div class="p-tile"><img src="../shared/img/picflow/pack-tin.webp" alt="PaperMints CoolCaps slide-open tin of 40 pearls" loading="lazy"><span class="price-sticker">£4.48</span><span class="flag">Best seller</span></div><h3>CoolCaps Tin</h3></a>
+          <p>40 pearls. Slide it open, one at a time.</p>
+          <button class="btn btn-indigo" type="button" data-add="tin">Add to basket</button>
         </article>
         <article class="product" data-type="caps">
-          <div class="p-tile p-tile-pink"><img src="../shared/img/picflow/pack-tube-straw.webp" alt="PaperMints CoolCaps Strawberry tube of 18 pearls" loading="lazy"><span class="price-sticker">£2.25</span></div>
-          <h3>CoolCaps Strawberry</h3><p>Tube of 18 pearls. Smooth and fruity.</p>
-          <button class="btn btn-indigo" data-add="CoolCaps Strawberry, tube of 18" data-img="../shared/img/picflow/pack-tube-straw.webp">Add to basket</button>
+          <a class="p-link" href="product-coolcaps-strawberry.html"><div class="p-tile p-tile-pink"><img src="../shared/img/picflow/pack-tube-straw.webp" alt="PaperMints CoolCaps Strawberry tube of 18 pearls" loading="lazy"><span class="price-sticker">£2.25</span></div><h3>CoolCaps Strawberry</h3></a>
+          <p>Tube of 18 pearls. Smooth and fruity.</p>
+          <button class="btn btn-indigo" type="button" data-add="tube-straw">Add to basket</button>
         </article>
         <article class="product" data-type="caps">
-          <div class="p-tile"><img src="../shared/img/picflow/pack-twist.webp" alt="PaperMints CoolCaps Twist dispenser of 60 pearls" loading="lazy"><span class="price-sticker">£5.99</span></div>
-          <h3>CoolCaps Twist</h3><p>60 pearls. Twist the cap, one pops out.</p>
-          <button class="btn btn-indigo" data-add="CoolCaps Twist, 60 pearls" data-img="../shared/img/picflow/pack-twist.webp">Add to basket</button>
+          <a class="p-link" href="product-coolcaps-twist.html"><div class="p-tile"><img src="../shared/img/picflow/pack-twist.webp" alt="PaperMints CoolCaps Twist tube of 60 pearls" loading="lazy"><span class="price-sticker">£6.99</span></div><h3>CoolCaps Twist</h3></a>
+          <p>60 pearls in a twist-top tube. Our biggest pack.</p>
+          <button class="btn btn-indigo" type="button" data-add="twist">Add to basket</button>
         </article>
         <article class="product" data-type="strips">
-          <div class="p-tile"><img src="../shared/img/picflow/pack-strips-mint.webp" alt="PaperMints 24 mint breath strips" loading="lazy"><span class="price-sticker">£2.25</span></div>
-          <h3>Strips Mint</h3><p>24 strips that melt on your tongue.</p>
-          <button class="btn btn-indigo" data-add="PaperMints Strips Mint, 24" data-img="../shared/img/picflow/pack-strips-mint.webp">Add to basket</button>
+          <a class="p-link" href="product-strips-mint.html"><div class="p-tile"><img src="../shared/img/picflow/pack-strips-mint.webp" alt="PaperMints 24 mint breath strips" loading="lazy"><span class="price-sticker">£2.25</span></div><h3>Strips Mint</h3></a>
+          <p>24 strips that melt on your tongue.</p>
+          <button class="btn btn-indigo" type="button" data-add="strips-mint">Add to basket</button>
         </article>
         <article class="product" data-type="strips">
-          <div class="p-tile p-tile-pink"><img src="../shared/img/picflow/pack-strips-straw.webp" alt="PaperMints 24 strawberry breath strips" loading="lazy"><span class="price-sticker">£2.25</span><span class="flag flag-red">New</span></div>
-          <h3>Strips Strawberry</h3><p>24 strips. A softer, fruity fresh.</p>
-          <button class="btn btn-indigo" data-add="PaperMints Strips Strawberry, 24" data-img="../shared/img/picflow/pack-strips-straw.webp">Add to basket</button>
+          <a class="p-link" href="product-strips-strawberry.html"><div class="p-tile p-tile-pink"><img src="../shared/img/picflow/pack-strips-straw.webp" alt="PaperMints 24 strawberry breath strips" loading="lazy"><span class="price-sticker">£2.25</span><span class="flag flag-red">New</span></div><h3>Strips Strawberry</h3></a>
+          <p>24 strips. A softer, fruity fresh.</p>
+          <button class="btn btn-indigo" type="button" data-add="strips-straw">Add to basket</button>
         </article>
         <article class="product" data-type="spray">
-          <div class="p-tile"><img src="../shared/img/picflow/pack-spray.webp" alt="PaperMints Mouth Spray, 200 sprays" loading="lazy"><span class="price-sticker">£3.99</span></div>
-          <h3>Mouth Spray</h3><p>200 sprays. No alcohol, natural mint extracts.</p>
-          <button class="btn btn-indigo" data-add="PaperMints Mouth Spray, 200 sprays" data-img="../shared/img/picflow/pack-spray.webp">Add to basket</button>
+          <a class="p-link" href="product-mouth-spray.html"><div class="p-tile"><img src="../shared/img/picflow/pack-spray.webp" alt="PaperMints Mouth Spray, 200 sprays" loading="lazy"><span class="price-sticker">£3.99</span></div><h3>Mouth Spray</h3></a>
+          <p>200 sprays. No alcohol, natural mint extracts.</p>
+          <button class="btn btn-indigo" type="button" data-add="spray">Add to basket</button>
         </article>
-        <article class="product product-bundle" data-type="caps strips spray">
-          <div class="p-tile p-tile-indigo"><img src="../shared/img/products/coolcaps-range.webp" alt="A CoolCaps tin, tubes and pack together" loading="lazy"><span class="price-sticker">£9.99</span><img class="kit-buddy" src="../shared/img/web/buddy-thumbs.webp" alt="" aria-hidden="true"></div>
-          <h3>Buddy's Fresh Kit</h3><p>Tin, mint tube, strips and spray. Save £3.</p>
-          <button class="btn btn-cyan" data-add="Buddy's Fresh Kit" data-img="../shared/img/products/coolcaps-range.webp">Add to basket</button>
+        <article class="product product-bundle" data-type="caps strips spray kit">
+          <a class="p-link" href="product-fresh-kit.html"><div class="p-tile p-tile-indigo"><img src="../shared/img/picflow/kit-all.webp" alt="One of every PaperMints pack together: CoolCaps tubes, tin and Twist, both strips and the mouth spray" loading="lazy"><span class="price-sticker long">£24.46</span><span class="flag">Try them all</span><img class="kit-buddy" src="../shared/img/web/buddy-thumbs.webp" alt="" aria-hidden="true"></div><h3>Buddy&#x27;s Fresh Kit</h3></a>
+          <p>One of every PaperMints. Seven packs in one box.</p>
+          <button class="btn btn-cyan" type="button" data-add="kit">Add to basket</button>
         </article>
       </div>
     </div>
@@ -208,10 +207,10 @@
         <h2 class="display">One pearl. Two hits of fresh.</h2>
         <ol class="steps">
           <li><p><b>Pop a pearl on your tongue.</b> No water needed, nothing to chew.</p></li>
-          <li><p><b>Let the outer pearl melt.</b> A burst of strong mint freshens your mouth in seconds.</p></li>
+          <li><p><b>Let the outer pearl melt.</b> A burst of mint freshens your mouth in seconds.</p></li>
           <li><p><b>Swallow the inner pearl.</b> It opens in your stomach, where some odours start, for longer-lasting fresh breath.</p></li>
         </ol>
-        <p class="fine">0.48 kcal per pearl. Sugar free. Contains soy and aspartame.</p>
+        <p class="fine">0.48 kcal per pearl. Sugar free. Contains soy and aspartame. In an in-vitro lab test against a water control, CoolCaps cut methyl mercaptan, one of the compounds behind bad breath, by 75% after 30 minutes.</p>
       </div>
     </div>
   </section>
@@ -230,8 +229,8 @@
           <li><b>Mint or strawberry.</b> Sugar free, both of them.</li>
         </ul>
         <div class="strip-packs">
-          <button class="strip-pack" data-add="PaperMints Strips Mint, 24" data-img="../shared/img/picflow/pack-strips-mint.webp"><img src="../shared/img/picflow/pack-strips-mint.webp" alt="" loading="lazy"><span>Mint<small>£2.25, add to basket</small></span></button>
-          <button class="strip-pack" data-add="PaperMints Strips Strawberry, 24" data-img="../shared/img/picflow/pack-strips-straw.webp"><img src="../shared/img/picflow/pack-strips-straw.webp" alt="" loading="lazy"><span>Strawberry<small>£2.25, add to basket</small></span></button>
+          <button class="strip-pack" type="button" data-add="strips-mint"><img src="../shared/img/picflow/pack-strips-mint.webp" alt="" loading="lazy"><span>Mint<small>£2.25, add to basket</small></span></button>
+          <button class="strip-pack" type="button" data-add="strips-straw"><img src="../shared/img/picflow/pack-strips-straw.webp" alt="" loading="lazy"><span>Strawberry<small>£2.25, add to basket</small></span></button>
         </div>
       </div>
     </div>
@@ -279,8 +278,8 @@
         <p class="big display">7,700+</p>
         <p>PaperMints sold through our eBay UK shop, with 100% positive feedback.</p>
         <div class="market">
-          <a class="btn btn-market" href="#">Buy on Amazon</a>
-          <a class="btn btn-market" href="#">Buy on eBay</a>
+          <a class="btn btn-market" href="#" data-soon="Our Amazon shop link">Buy on Amazon</a>
+          <a class="btn btn-market" href="#" data-soon="Our eBay shop link">Buy on eBay</a>
         </div>
       </div>
       <ul class="quotes">
@@ -296,18 +295,18 @@
       <div class="social-head">
         <h2 class="display">Follow the fresh</h2>
         <div class="social-links">
-          <a class="icon-btn" href="#" aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
-          <a class="icon-btn" href="#" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
-          <a class="icon-btn" href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+          <a class="icon-btn" href="#" data-soon="Our Instagram page" aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
+          <a class="icon-btn" href="#" data-soon="Our TikTok page" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
+          <a class="icon-btn" href="#" data-soon="Our Facebook page" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
         </div>
       </div>
       <div class="feed">
-        <a class="post post-buddy" href="#"><img src="../shared/img/web/buddy-love.webp" alt="Buddy blowing a heart-shaped breath"><span>Buddy's on Instagram<b>@freshbreathdirect</b></span></a>
-        <a class="post" href="#"><img src="../shared/img/picflow/post-beach.webp" alt="A strawberry CoolCaps tube on a tiny beach deckchair" loading="lazy"></a>
-        <a class="post" href="#"><img src="../shared/img/picflow/post-straw-splash.webp" alt="A strawberry CoolCaps tube splashing into water with strawberries" loading="lazy"></a>
-        <a class="post" href="#"><img src="../shared/img/picflow/post-water.webp" alt="CoolCaps and strips floating on water with a mint leaf" loading="lazy"></a>
-        <a class="post" href="#"><img src="../shared/img/picflow/post-spray-flatlay.webp" alt="PaperMints Mouth Spray with keys, sunglasses and a watch" loading="lazy"></a>
-        <a class="post" href="#"><img src="../shared/img/picflow/post-strips-snow.webp" alt="A PaperMints strips pack nestled in fresh snow" loading="lazy"></a>
+        <a class="post post-buddy" href="#" data-soon="Our social channels"><img src="../shared/img/web/buddy-love.webp" alt="Buddy blowing a heart-shaped breath"><span>Follow Buddy<b>For fresh drops and new flavours</b></span></a>
+        <a class="post" href="#" data-soon="Our social channels"><img src="../shared/img/picflow/post-beach.webp" alt="A strawberry CoolCaps tube on a tiny beach deckchair" loading="lazy"></a>
+        <a class="post" href="#" data-soon="Our social channels"><img src="../shared/img/picflow/post-straw-splash.webp" alt="A strawberry CoolCaps tube splashing into water with strawberries" loading="lazy"></a>
+        <a class="post" href="#" data-soon="Our social channels"><img src="../shared/img/picflow/post-water.webp" alt="CoolCaps and strips floating on water with a mint leaf" loading="lazy"></a>
+        <a class="post" href="#" data-soon="Our social channels"><img src="../shared/img/picflow/post-spray-flatlay.webp" alt="PaperMints Mouth Spray with keys, sunglasses and a watch" loading="lazy"></a>
+        <a class="post" href="#" data-soon="Our social channels"><img src="../shared/img/picflow/post-strips-snow.webp" alt="A PaperMints strips pack nestled in fresh snow" loading="lazy"></a>
       </div>
     </div>
   </section>
@@ -317,7 +316,7 @@
       <div class="trade-copy">
         <h2 class="display">Stock PaperMints in your shop</h2>
         <p>Pharmacies, dental practices and independent retailers: open a trade account for wholesale prices, low minimum orders and a free counter display with qualifying orders.</p>
-        <a class="btn btn-sun" href="#">Open a trade account</a>
+        <a class="btn btn-sun" href="#" data-soon="The trade site">Open a trade account</a>
       </div>
       <div class="trade-art" aria-hidden="true">
         <img src="../shared/img/picflow/display-strips.webp" alt="" loading="lazy">
@@ -327,16 +326,16 @@
     </div>
   </section>
 
-  <section class="club">
+  <section class="club" id="club">
     <div class="wrap club-row">
-      <img class="club-buddy" src="../shared/img/web/buddy-thumbs.webp" alt="" aria-hidden="true">
+      <img class="club-buddy" src="../shared/img/web/buddy-thumbs.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="club-copy">
         <h2 class="display">Join Buddy's Fresh Club</h2>
         <p>10% off your first order, plus first dibs on new flavours.</p>
       </div>
-      <form class="club-form" onsubmit="event.preventDefault(); FBD.say('Welcome to the Fresh Club', 'Your 10% code is on its way.');">
-        <label class="sr-only" for="email1">Email address</label>
-        <input id="email1" type="email" placeholder="Your email address" required>
+      <form class="club-form" data-club>
+        <label class="sr-only" for="club-email">Email address</label>
+        <input id="club-email" type="email" autocomplete="email" placeholder="Your email address" required>
         <button class="btn btn-indigo" type="submit">Get my code</button>
       </form>
     </div>
@@ -347,19 +346,19 @@
   <div class="wrap footer-grid">
     <div class="f-brand">
       <img src="../shared/img/brand/logo-white.png" alt="Fresh Breath Direct, experts in PaperMints" width="925" height="366" loading="lazy">
-      <p>Dispatched from Huntingdon, Cambridgeshire.</p>
+      <p>The UK home of PaperMints. Packed and dispatched from Huntingdon, Cambridgeshire.</p>
     </div>
-    <div><h3>Shop</h3><a href="#">CoolCaps</a><a href="#">Strips</a><a href="#">Mouth Spray</a><a href="#">Buddy's Fresh Kit</a></div>
-    <div><h3>Help</h3><a href="#">Delivery</a><a href="#">Returns</a><a href="#">Ingredients and allergens</a><a href="#">Contact us</a></div>
-    <div><h3>Business</h3><a href="#trade">Trade accounts</a><a href="#">Logo products</a><a href="#">About us</a></div>
+    <div><h3>Shop</h3><a href="shop.html?cat=caps">CoolCaps</a><a href="shop.html?cat=strips">Strips</a><a href="product-mouth-spray.html">Mouth Spray</a><a href="product-fresh-kit.html">Buddy's Fresh Kit</a><a href="index.html#quiz">Find your fresh</a></div>
+    <div><h3>Help</h3><a href="help.html#delivery">Delivery</a><a href="help.html#returns">Returns</a><a href="help.html#allergens">Ingredients and allergens</a><a href="help.html#faq">FAQs</a><a href="help.html#contact">Contact us</a></div>
+    <div><h3>Company</h3><a href="about.html">About us</a><a href="index.html#trade">Trade accounts</a><a href="#" data-soon="Privacy policy">Privacy policy</a><a href="#" data-soon="Terms and conditions">Terms and conditions</a></div>
   </div>
   <div class="wrap legal">
     <img class="footer-buddy" src="../shared/img/web/buddy-wave.webp" alt="" aria-hidden="true" loading="lazy">
-    <p>PaperMints® and CoolCaps® are trademarks of PaperMints S.A., Belgium. Fresh Breath Direct Ltd is a UK distributor. Registered in England No. 05224882. VAT GB 453 1000 49.</p>
+    <p>© 2026 Fresh Breath Direct Ltd. Registered in England and Wales, company no. 05224882. VAT GB 453 1000 49. PaperMints® and CoolCaps® are trademarks of PaperMints, Belgium. Fresh Breath Direct is an official UK distributor.</p>
   </div>
 </footer>
 
-<script src="../shared/mockup.js"></script>
-<script src="script.js"></script>
+<script src="catalog.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
