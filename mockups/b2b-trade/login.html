@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Account Log In | Fresh Breath Direct Trade</title>
+<meta name="description" content="Log in to your approved Fresh Breath Direct trade account to see wholesale PaperMints prices and place outer-case orders.">
+<link rel="icon" href="../shared/img/brand/buddy-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("fbd-trade-session")==="approved")document.documentElement.classList.add("is-approved");}catch(e){}</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#top">Skip to content</a>
+<div class="trade-bar" aria-label="Trade terms summary">
+  <div class="wrap trade-bar-row">
+    <p class="trade-bar-facts">50% margin (POR) on every line · Free next-day delivery over £75 ex VAT · Minimum order £50 ex VAT</p>
+    <a class="trade-bar-b2c" href="../b2c-r2-instant-fresh-buddy/index.html">Shopping for yourself? Visit freshbreathdirect.co.uk</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <button class="icon-btn menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+    <a class="logo-trade" href="index.html" aria-label="Fresh Breath Direct Trade home">
+      <img src="../shared/img/brand/logo.png" alt="Fresh Breath Direct, experts in PaperMints" width="925" height="366">
+      <span class="trade-badge">Trade</span>
+    </a>
+    <nav id="main-nav" class="main-nav" aria-label="Main">
+      <a href="range.html">Range</a>
+      <a href="product-starter-kit.html">Starter Kit</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="help.html#delivery">Delivery</a>
+      <a href="help.html#faq">FAQs</a>
+      <div class="nav-mobile-auth">
+        <a class="btn btn-ghost btn-sm logged-out-only" href="login.html">Log in</a>
+        <a class="btn btn-cyan btn-sm logged-out-only" href="apply.html">Apply for an account</a>
+        <a class="btn btn-ghost btn-sm trade-only" href="#" data-soon="Your trade account">Your account</a>
+        <button class="btn btn-indigo btn-sm trade-only" type="button" data-logout>Log out</button>
+      </div>
+    </nav>
+    <div class="header-auth logged-out-only">
+      <a class="btn btn-ghost btn-sm" href="login.html">Log in</a>
+      <a class="btn btn-cyan btn-sm" href="apply.html">Apply for an account</a>
+    </div>
+    <div class="header-account trade-only">
+      <a class="acct-link" href="#" data-soon="Your trade account"><svg aria-hidden="true"><use href="#i-user"/></svg>Your account</a>
+      <button class="acct-logout" type="button" data-logout>Log out</button>
+      <a class="trade-basket-btn" href="basket.html" aria-label="Trade order basket">
+        <svg aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="tb-count" data-basket-count>0</span>
+        <span class="tb-sub" data-basket-sub>£0.00 <small>ex VAT</small></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="login-sec">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-current="page">Log in</span></nav>
+
+      <div class="login-grid">
+        <div class="login-card">
+          <h1 class="display">Trade log in</h1>
+          <p class="login-sub">Log in with your approved trade account to view ex VAT wholesale prices and place orders in cases.</p>
+
+          <div class="logged-in-box trade-only">
+            <h2>You're logged in</h2>
+            <p>You're viewing the site as an approved trade account. All ex VAT trade prices, 5+ case prices and quick-order controls are unlocked.</p>
+            <div class="cta-row">
+              <a class="btn btn-cyan btn-sm" href="range.html">Go to quick-order range</a>
+              <a class="btn btn-indigo btn-sm" href="basket.html">View trade order</a>
+              <button class="acct-logout" type="button" data-logout>Log out</button>
+            </div>
+          </div>
+
+          <form class="trade-form logged-out-only" data-login-form novalidate>
+            <div class="form-error" data-login-error role="alert" aria-live="assertive" hidden></div>
+            <div class="field">
+              <label for="l-email">Email address</label>
+              <input id="l-email" name="email" type="email" autocomplete="email" required placeholder="buyer@pharmacy.co.uk">
+            </div>
+            <div class="field">
+              <label for="l-pass">Password</label>
+              <input id="l-pass" name="password" type="password" autocomplete="current-password" required placeholder="Enter any password for the demo">
+            </div>
+            <div class="login-actions">
+              <button class="btn btn-indigo" type="submit">Log in</button>
+              <a class="login-forgot" href="#" data-soon="Password reset">Forgotten your password?</a>
+            </div>
+            <p class="demo-note">Demo: any email and password logs you in as an approved account.</p>
+          </form>
+        </div>
+
+        <aside class="side-panel">
+          <h2>No account yet?</h2>
+          <p>Fresh Breath Direct Trade supplies UK pharmacies, dental practices and independent retailers with counter-ready PaperMints outer cases.</p>
+          <ul class="pd-perks" style="margin-bottom:22px">
+            <li>50% margin (POR) on every standard line</li>
+            <li>Lower 5+ case pricing per product line</li>
+            <li>Free counter display unit on qualifying orders</li>
+            <li>Free UK next-day delivery over £75 ex VAT</li>
+          </ul>
+          <a class="btn btn-cyan" href="apply.html">Apply for an account</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="f-brand">
+      <img src="../shared/img/brand/logo-white.png" alt="Fresh Breath Direct, experts in PaperMints" width="925" height="366" loading="lazy">
+      <p>Official UK trade portal for PaperMints breath fresheners. Supplying pharmacies, dental practices and independent retailers across the UK.</p>
+      <p class="f-address">Fresh Breath Direct Ltd<br>26 Seathwaite, Huntingdon<br>Cambridgeshire PE29 6UY</p>
+    </div>
+    <div>
+      <h3>Trade</h3>
+      <a href="range.html">Range</a>
+      <a href="product-starter-kit.html">Starter Kit</a>
+      <a href="apply.html">Apply for an account</a>
+      <a href="login.html">Log in</a>
+    </div>
+    <div>
+      <h3>Support</h3>
+      <a href="help.html#delivery">Delivery</a>
+      <a href="help.html#display">Free counter display</a>
+      <a href="help.html#faq">FAQs</a>
+      <a href="help.html#contact">Contact</a>
+    </div>
+    <div>
+      <h3>Company</h3>
+      <a href="../b2c-r2-instant-fresh-buddy/index.html">Consumer shop</a>
+      <a href="#" data-soon="Privacy policy">Privacy policy</a>
+      <a href="#" data-soon="Terms and conditions">Terms and conditions</a>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <img class="footer-buddy" src="../shared/img/web/buddy-wave.webp" alt="" aria-hidden="true" loading="lazy">
+    <p>© 2026 Fresh Breath Direct Ltd. Registered in England and Wales, company no. 05224882. VAT GB 453 1000 49. PaperMints® and CoolCaps® are trademarks of PaperMints, Belgium. Fresh Breath Direct is an official UK distributor.</p>
+  </div>
+</footer>
+
+<script src="catalog.js"></script>
+<script src="trade.js"></script>
+</body>
+</html>

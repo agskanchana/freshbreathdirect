@@ -1,0 +1,68 @@
+<!--{"title": "Your Trade Order | Fresh Breath Direct Trade", "description": "Review your Fresh Breath Direct trade order in cases, check 5+ case pricing, free counter display qualification, delivery and VAT.", "nav": "basket", "main": "basket-page"}-->
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-current="page">Trade order</span></nav>
+    <h1 class="display">Your trade order</h1>
+
+    <div class="b-locked logged-out-only">
+      <img src="../shared/img/web/buddy-meeting.webp" alt="Buddy ready to help with your trade account">
+      <h2 class="display">Log in to place an order</h2>
+      <p>Trade prices and online ordering are available to approved UK trade accounts. Log in to build your order in cases, or apply for an account if you're new to Fresh Breath Direct.</p>
+      <div class="cta-row">
+        <a class="btn btn-indigo" href="login.html">Log in</a>
+        <a class="btn btn-cyan" href="apply.html">Apply for an account</a>
+      </div>
+    </div>
+
+    <div class="trade-only">
+      <div class="b-empty" data-basket-empty hidden>
+        <img src="../shared/img/web/buddy-zen.webp" alt="" aria-hidden="true">
+        <h2 class="display">Your trade order is empty</h2>
+        <p>Add outer cases from the quick-order table or start with the Pharmacy Counter Starter Kit.</p>
+        <div class="cta-row" style="justify-content:center">
+          <a class="btn btn-cyan" href="range.html">Browse the trade range</a>
+          <a class="btn btn-indigo" href="product-starter-kit.html">View Starter Kit</a>
+        </div>
+      </div>
+
+      <div class="basket-grid" data-basket-full hidden>
+        <div>
+          <div class="display-banner" data-display-banner aria-live="polite"></div>
+          <ul class="b-lines" data-basket-lines aria-label="Outer cases in your trade order"></ul>
+          <div class="b-line-free" data-free-display-line hidden>
+            <div class="b-free-badge">Free POS</div>
+            <div>
+              <p class="b-name" style="margin:0">Free counter display unit</p>
+              <p class="b-meta" data-free-display-note>Qualified with Mouth Spray, Breath Strips and CoolCaps outers</p>
+            </div>
+            <span class="b-total">£0.00</span>
+          </div>
+          <p class="fine"><span class="tbc">TBC: 5+ cases discount per product line, to confirm.</span></p>
+          <a class="b-back" href="range.html">Back to quick-order range</a>
+        </div>
+
+        <aside class="summary" aria-label="Trade order summary">
+          <h2>Order summary</h2>
+          <div class="sum-row"><span>Subtotal (ex VAT)</span><span data-sum-sub>£0.00</span></div>
+          <div class="sum-row">
+            <span>Delivery (ex VAT) <small data-sum-ship-label>Tracked DPD or Royal Mail</small></span>
+            <span data-sum-ship>£5.95</span>
+          </div>
+          <p class="ship-nudge" data-ship-nudge aria-live="polite"></p>
+          <div class="sum-row"><span>VAT (20%) <small>Applies to goods and delivery</small></span><span data-sum-vat>£0.00</span></div>
+          <div class="sum-row sum-total"><span>Total (inc VAT)</span><span data-sum-total>£0.00</span></div>
+
+          <p class="mov-alert" data-mov-msg role="status" aria-live="polite" hidden></p>
+
+          <button class="btn btn-cyan btn-checkout" type="button" data-checkout>Proceed to card checkout</button>
+          <p class="sum-note">Pay by card at checkout (Stripe or PayPal). No credit accounts. UK delivery only.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <section class="related">
+    <div class="wrap">
+      <h2 class="display">Top up your order</h2>
+<!--trade-shelf:spray,strips-mint,tubes-mint,starter-kit-->
+    </div>
+  </section>
