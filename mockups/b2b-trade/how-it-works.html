@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the trade site works | Fresh Breath Direct Trade</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --indigo:#342F80; --indigo-3:#1B1752; --cyan:#00C0F1; --cyan-text:#0079A8; --ice:#E9F9FE; --sun:#FFE433; --ink:#221E5C; --muted:#55528A; --line:#E1E5F3; --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 400 16px/1.55 var(--body); color: var(--ink); background: #F4F7FC; }
+.page { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; line-height: .98; color: var(--indigo); margin: 0; }
+h2 { font-size: 44px; }
+h3 { font-size: 24px; }
+p { margin: 0 0 10px; }
+a { color: var(--cyan-text); font-weight: 600; }
+small, .muted { color: var(--muted); }
+
+/* Cover */
+.cover { background: linear-gradient(115deg, var(--indigo) 0 58%, var(--cyan) 58%); color: #fff; padding: 34px 0 40px; }
+.cover-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 24px; align-items: center; }
+.cover .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+.cover .logo img { width: 190px; }
+.badge { display: inline-block; padding: 5px 12px; border-radius: 99px; background: var(--sun); color: var(--indigo-3); font: italic 800 15px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.cover h1 { color: #fff; font-size: 74px; margin: 14px 0 14px; }
+.cover p { font-size: 18px; color: #E7E6FF; max-width: 560px; }
+.cover-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 99px; font: italic 800 18px/1 var(--display); text-transform: uppercase; text-decoration: none; }
+.btn-cyan { background: var(--cyan); color: var(--indigo-3); }
+.btn-white { background: #fff; color: var(--indigo); }
+.cover-art img { width: 100%; max-width: 330px; display: block; margin: 0 auto; filter: drop-shadow(0 18px 30px rgba(10,8,60,.35)); }
+
+section { padding: 46px 0 8px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 760px; margin: 12px 0 22px; }
+
+/* Two sites */
+.sites { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.site-card { border-radius: 22px; padding: 22px 24px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.site-card.trade { background: var(--indigo); color: #E7E6FF; box-shadow: none; }
+.site-card.trade h3, .site-card.trade b { color: #fff; }
+.site-card .url { font: italic 800 20px/1.1 var(--display); color: var(--cyan-text); margin: 6px 0 12px; text-transform: none; }
+.site-card.trade .url { color: var(--cyan); }
+.site-card ul { margin: 0; padding-left: 18px; }
+.site-card li { margin: 4px 0; }
+
+/* Journey */
+.journey { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 8px; }
+.j-step { position: relative; background: #fff; border-radius: 20px; padding: 18px 14px 16px; box-shadow: 0 0 0 1px var(--line); text-align: center; }
+.j-step:not(:last-child)::after { content: "→"; position: absolute; right: -13px; top: 38px; z-index: 2; width: 26px; height: 26px; border-radius: 50%; background: var(--sun); color: var(--indigo-3); font: 700 15px/26px var(--body); }
+.j-num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--indigo); color: #fff; font: italic 800 24px/1 var(--display); }
+.j-step.you .j-num { background: var(--cyan); color: var(--indigo-3); }
+.j-step h3 { font-size: 20px; margin: 10px 0 6px; }
+.j-step p { font-size: 14px; color: var(--muted); margin: 0; }
+.j-who { display: block; margin-top: 8px; font: 700 11.5px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--cyan-text); }
+
+/* Step blocks */
+.step { display: grid; grid-template-columns: .9fr 1.1fr; gap: 26px; align-items: center; background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 0 0 1px var(--line); margin-bottom: 18px; break-inside: avoid; }
+.step.flip { grid-template-columns: 1.1fr .9fr; }
+.step.flip .step-copy { order: 2; }
+.step-kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 10px; font: italic 800 16px/1 var(--display); text-transform: uppercase; color: var(--cyan-text); }
+.step-kicker span { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--indigo); color: #fff; font-size: 19px; }
+.step h3 { font-size: 32px; margin-bottom: 10px; }
+.step ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.step li { position: relative; padding-left: 26px; margin: 7px 0; }
+.step li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: var(--cyan); color: #fff; font: 700 11px/18px var(--body); text-align: center; }
+.shot { display: block; width: 100%; border-radius: 16px; box-shadow: 0 10px 30px rgba(27,23,82,.16), 0 0 0 1px var(--line); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair figure { margin: 0; }
+.pair figcaption { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--indigo); text-align: center; }
+
+/* Approval email mock */
+.email { border-radius: 16px; background: #fff; box-shadow: 0 10px 30px rgba(27,23,82,.16), 0 0 0 1px var(--line); overflow: hidden; font-size: 14.5px; }
+.email-top { padding: 12px 16px; background: #F7F8FC; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.email-top b { color: var(--ink); }
+.email-body { padding: 16px 18px; }
+.email-body h4 { margin: 0 0 10px; font: italic 800 22px/1 var(--display); text-transform: uppercase; color: var(--indigo); }
+.email dl { display: grid; grid-template-columns: 150px 1fr; gap: 5px 10px; margin: 0 0 14px; }
+.email dt { color: var(--muted); }
+.email dd { margin: 0; font-weight: 600; }
+.email-actions { display: flex; gap: 8px; }
+.email-actions span { padding: 9px 16px; border-radius: 99px; font: italic 800 16px/1 var(--display); text-transform: uppercase; }
+.ok { background: var(--cyan); color: var(--indigo-3); }
+.no { background: #fff; color: var(--indigo); box-shadow: inset 0 0 0 2px var(--indigo); }
+.email-note { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+
+/* Rules */
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.rule { background: #fff; border-radius: 20px; padding: 18px 18px 16px; box-shadow: 0 0 0 1px var(--line); break-inside: avoid; }
+.rule .big { font: italic 800 34px/1 var(--display); color: var(--indigo); }
+.rule h3 { font-size: 19px; margin: 6px 0 6px; color: var(--cyan-text); }
+.rule p { font-size: 14.5px; color: var(--muted); margin: 0; }
+.rule.sun { background: var(--sun); box-shadow: none; }
+.rule.sun p, .rule.sun h3 { color: var(--indigo-3); }
+
+/* Price table */
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); font-size: 14.5px; }
+th, td { padding: 11px 12px; text-align: left; border-top: 1px solid var(--line); }
+thead th { border-top: 0; background: var(--indigo); color: #fff; font: italic 800 16px/1.1 var(--display); text-transform: uppercase; }
+tbody tr:nth-child(even) { background: #F7FCFE; }
+td.num { font-weight: 700; white-space: nowrap; }
+tr.kit { background: #FFFBD6 !important; }
+
+/* You / checklist */
+.you-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.panel { background: #fff; border-radius: 22px; padding: 22px 24px; box-shadow: 0 0 0 1px var(--line); break-inside: avoid; }
+.panel.dark { background: var(--indigo); color: #E7E6FF; box-shadow: none; }
+.panel.dark h3 { color: var(--sun); }
+.panel ol { margin: 10px 0 0; padding-left: 20px; }
+.panel li { margin: 7px 0; }
+.q { display: flex; gap: 10px; margin: 9px 0; }
+.q i { flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 5px; border: 2px solid var(--indigo); }
+footer { margin-top: 44px; padding: 26px 0 34px; background: var(--indigo-3); color: #B9B6E8; font-size: 13.5px; }
+footer .page { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+footer img { width: 150px; }
+
+@media screen and (max-width: 820px) {
+  .cover-grid, .sites, .step, .step.flip, .you-grid, .rules, .pair { grid-template-columns: 1fr; }
+  .step.flip .step-copy { order: 0; }
+  .journey { grid-template-columns: 1fr; }
+  .j-step:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -15px; transform: translateX(50%); }
+  .cover h1 { font-size: 52px; }
+  .cover { background: var(--indigo); }
+  .cover-art { display: none; }
+  h2 { font-size: 36px; }
+  .email dl { grid-template-columns: 1fr; }
+}
+@page { size: A4; margin: 10mm 0; }
+@media print {
+  body { background: #fff; zoom: .72; }
+  .page { max-width: none; padding: 0 16mm; }
+  .step, .rule, .panel, table, .journey, .sites { break-inside: avoid; }
+  .cover { margin-top: -10mm; padding-top: 18mm; }
+  section { padding-top: 22px; }
+  .break { break-before: page; }
+  .shot, .email { box-shadow: 0 0 0 1px var(--line); }
+  .cover-links { display: none; }
+  footer { margin-bottom: -10mm; }
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="page cover-grid">
+    <div>
+      <div class="logo"><img src="../shared/img/brand/logo-white.png" alt="Fresh Breath Direct, experts in PaperMints"></div>
+      <span class="badge">Trade website · How it works</span>
+      <h1>How the trade site works</h1>
+      <p>A simple guide to trade.freshbreathdirect.co.uk: how businesses apply, how you approve them, and how they order. Every picture comes from the clickable preview.</p>
+      <div class="cover-links">
+        <a class="btn btn-cyan" href="index.html">Open the trade preview</a>
+        <a class="btn btn-white" href="../b2c-r2-instant-fresh-buddy/index.html">Open the shop preview</a>
+      </div>
+    </div>
+    <div class="cover-art"><img src="../shared/img/picflow/man-display.webp" alt=""></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="page">
+      <h2>Two sites, one brand</h2>
+      <p class="lead">The public shop and the trade site look the same but are kept apart, so trade prices are only ever seen by approved businesses.</p>
+      <div class="sites">
+        <div class="site-card">
+          <h3>The shop</h3>
+          <p class="url">freshbreathdirect.co.uk</p>
+          <ul>
+            <li>For the public</li>
+            <li>Single packs at RRP, prices include VAT</li>
+            <li>Free UK Tracked 48 delivery over £20</li>
+            <li>Links to the trade site from "Trade accounts"</li>
+          </ul>
+        </div>
+        <div class="site-card trade">
+          <h3>The trade site</h3>
+          <p class="url">trade.freshbreathdirect.co.uk</p>
+          <ul>
+            <li>For pharmacies, dental practices and shops</li>
+            <li>Full outer cases, prices ex VAT</li>
+            <li><b>Prices hidden until you approve the account</b></li>
+            <li>£50 minimum order, free next-day delivery over £75</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="page">
+      <h2>The journey in 5 steps</h2>
+      <p class="lead">Only one step needs you: approving new accounts.</p>
+      <div class="journey">
+        <div class="j-step"><span class="j-num">1</span><h3>Apply</h3><p>The business fills in a short form with its company or VAT number.</p><span class="j-who">Business</span></div>
+        <div class="j-step you"><span class="j-num">2</span><h3>You approve</h3><p>You get an email, check the number, click Approve.</p><span class="j-who">You</span></div>
+        <div class="j-step"><span class="j-num">3</span><h3>Prices unlock</h3><p>They log in and see trade prices and margins.</p><span class="j-who">Business</span></div>
+        <div class="j-step"><span class="j-num">4</span><h3>Order</h3><p>Cases go in the basket. Your rules are applied automatically.</p><span class="j-who">Business</span></div>
+        <div class="j-step"><span class="j-num">5</span><h3>Pay and ship</h3><p>Card payment, VAT invoice, you pack and send.</p><span class="j-who">Business + you</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="break">
+    <div class="page">
+      <div class="step">
+        <div class="step-copy">
+          <p class="step-kicker"><span>1</span>The business applies</p>
+          <h3>A short application form</h3>
+          <p>Anyone can look at the range, but to see prices a business has to apply first.</p>
+          <ul>
+            <li>Business name and type (pharmacy, dental practice, shop…)</li>
+            <li>Contact name, email, phone and business address</li>
+            <li><b>Companies House number or VAT number</b> (one is required)</li>
+            <li>They see: "We check every application and email you when your account is approved."</li>
+          </ul>
+        </div>
+        <img class="shot" src="guide/apply.webp" alt="The Apply for a trade account form">
+      </div>
+
+      <div class="step flip">
+        <div class="step-copy">
+          <p class="step-kicker"><span>2</span>You approve it</p>
+          <h3>One email, one click</h3>
+          <p>You get an email with their details. Check the number on Companies House or HMRC's VAT checker, then:</p>
+          <ul>
+            <li><b>Approve:</b> they get a "your account is ready" email with a log-in link</li>
+            <li><b>Reject:</b> they get a polite email and can't see prices</li>
+            <li>All applications are also listed in the website admin, where you can approve, reject or suspend accounts at any time</li>
+          </ul>
+        </div>
+        <div class="email" role="img" aria-label="Example email for a new trade application">
+          <div class="email-top"><b>New trade application:</b> Example Pharmacy Ltd<br>To: you · From: Fresh Breath Direct Trade</div>
+          <div class="email-body">
+            <h4>New trade application</h4>
+            <dl>
+              <dt>Business</dt><dd>Example Pharmacy Ltd</dd>
+              <dt>Type</dt><dd>Pharmacy</dd>
+              <dt>Contact</dt><dd>Jane Example · 01234 567890</dd>
+              <dt>Companies House</dt><dd>01234567</dd>
+              <dt>VAT number</dt><dd>GB 123 4567 89</dd>
+              <dt>Address</dt><dd>1 High Street, Anytown AB1 2CD</dd>
+            </dl>
+            <div class="email-actions"><span class="ok">Approve</span><span class="no">Reject</span></div>
+            <p class="email-note">Example only. The details are made up.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="break">
+    <div class="page">
+      <div class="step" style="grid-template-columns:1fr">
+        <div class="step-copy">
+          <p class="step-kicker"><span>3</span>Prices unlock</p>
+          <h3>Before and after approval</h3>
+          <p>The same page, logged out (left) and logged in as an approved business (right). Prices, the 5+ case price and the "Add" buttons only appear once approved.</p>
+        </div>
+        <div class="pair">
+          <figure><img class="shot" src="guide/cards-out.webp" alt="Range cards with prices hidden"><figcaption>Not approved: "Log in to see trade prices"</figcaption></figure>
+          <figure><img class="shot" src="guide/cards-in.webp" alt="Range cards showing trade prices"><figcaption>Approved: trade prices and add to order</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="step" style="grid-template-columns:1fr">
+        <div class="step-copy">
+          <p class="step-kicker"><span>4</span>They order</p>
+          <h3>Quick order and the Starter Kit</h3>
+          <p>Every case on one page with RRP, trade price, cost per unit, 5+ case price and margin, so a buyer can order several cases in one go. The Pharmacy Counter Starter Kit is pinned at the top.</p>
+        </div>
+        <img class="shot" src="guide/quick-order.webp" alt="The quick-order table with trade prices">
+      </div>
+    </div>
+  </section>
+
+  <section class="break">
+    <div class="page">
+      <h2>Your rules, built into the basket</h2>
+      <p class="lead">The basket does the maths, so there's nothing to check by hand.</p>
+      <div class="rules">
+        <div class="rule"><div class="big">£50</div><h3>Minimum order</h3><p>£50 ex VAT. Below it, checkout is blocked and the basket says how much more to add.</p></div>
+        <div class="rule"><div class="big">£5.95</div><h3>Delivery under £75</h3><p>Tracked DPD or Royal Mail on orders £50 to £74.99 ex VAT. UK only.</p></div>
+        <div class="rule sun"><div class="big">Free</div><h3>Next-day over £75</h3><p>Free UK next-day delivery on orders of £75 ex VAT or more.</p></div>
+        <div class="rule"><div class="big">5+</div><h3>Bulk price</h3><p>5 or more cases of a product line (flavours mixed) drops every case to the 5+ price, automatically.</p></div>
+        <div class="rule"><div class="big">20%</div><h3>VAT shown separately</h3><p>Prices are ex VAT. VAT is its own line in the basket, then the total.</p></div>
+        <div class="rule sun"><div class="big">Free</div><h3>Counter display</h3><p>Added free when the order has 1+ outer each of spray, strips and CoolCaps. Always in the Starter Kit.</p></div>
+      </div>
+      <div class="step" style="grid-template-columns:1fr;margin-top:18px">
+        <img class="shot" src="guide/basket.webp" alt="The trade basket with 5+ case prices applied, free delivery and VAT">
+      </div>
+    </div>
+  </section>
+
+  <section class="break">
+    <div class="page">
+      <div class="step">
+        <div class="step-copy">
+          <p class="step-kicker"><span>5</span>Pay and ship</p>
+          <h3>Card at checkout, invoice by email</h3>
+          <ul>
+            <li>They pay by card at checkout through Stripe or PayPal, the same accounts as Waistaway, renamed. No credit accounts.</li>
+            <li>They get an order confirmation with a <b>VAT invoice</b> attached.</li>
+            <li>You get the order by email, pack it and mark it as sent. They get a dispatch email.</li>
+          </ul>
+        </div>
+        <img class="shot" src="guide/starter-kit.webp" alt="The Pharmacy Counter Starter Kit page">
+      </div>
+
+      <h2 style="margin-top:34px">Trade prices at a glance</h2>
+      <p class="lead">From your price matrix. All trade prices are ex VAT. Margin (POR) is worked out from the RRP.</p>
+      <table>
+        <thead><tr><th>Product</th><th>Case</th><th>RRP each</th><th>Trade price</th><th>5+ cases</th><th>Margin</th></tr></thead>
+        <tbody>
+          <tr><td>PaperMints Breath Strips (Mint / Strawberry)</td><td>24 packs</td><td class="num">£2.25</td><td class="num">£22.50</td><td class="num">£20.00</td><td>50%</td></tr>
+          <tr><td>CoolCaps 18-pearl tubes (Mint / Strawberry)</td><td>32 tubes</td><td class="num">£2.25</td><td class="num">£30.00</td><td class="num">£27.00</td><td>50%</td></tr>
+          <tr><td>CoolCaps 40-pearl tin</td><td>12 tins</td><td class="num">£4.48</td><td class="num">£22.40</td><td class="num">£19.80</td><td>50%</td></tr>
+          <tr><td>CoolCaps CoolTwist, 60 pearls</td><td>14 tubes</td><td class="num">£6.89</td><td class="num">£40.20</td><td class="num">£35.70</td><td>50%</td></tr>
+          <tr><td>PaperMints Mouth Spray, 200 sprays</td><td>12 sprays</td><td class="num">£3.99</td><td class="num">£19.95</td><td class="num">£17.50</td><td>50%</td></tr>
+          <tr class="kit"><td><b>Pharmacy Counter Starter Kit</b><br><small>Tubes outer + Strips outer + CoolTwist outer + free display + 50 leaflets</small></td><td>3 outers</td><td class="num">£222.46<br><small>retail value</small></td><td class="num">£85.00</td><td>n/a</td><td>Over 50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="break">
+    <div class="page">
+      <div class="you-grid">
+        <div class="panel dark">
+          <h3>What you do day to day</h3>
+          <ol>
+            <li>Approve new trade applications when the email comes in.</li>
+            <li>Pack and send orders, then mark them as sent.</li>
+            <li>That's it. Prices, minimum order, delivery, VAT, the 5+ price and the free display are all automatic.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>A few things to confirm</h3>
+          <div class="q"><i></i><span><b>Email:</b> which address should receive orders and send receipts?</span></div>
+          <div class="q"><i></i><span><b>Express delivery:</b> can shop customers still choose Tracked 24 (£4.95) on orders over £20?</span></div>
+          <div class="q"><i></i><span><b>Trade delivery:</b> £5.95 for £50 to £74.99, free next-day from £75. Right?</span></div>
+          <div class="q"><i></i><span><b>Starter Kit display:</b> include it even though there's no spray outer? Do Tin and Twist outers count as "CoolCaps outers"?</span></div>
+          <div class="q"><i></i><span><b>5+ cases:</b> per product line (flavours mixed) or across the whole order?</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="page">
+    <img src="../shared/img/brand/logo-white.png" alt="Fresh Breath Direct">
+    <p>Design preview, December 2026. Prices and rules from Fresh Breath Direct's trade brief. PaperMints® and CoolCaps® are trademarks of PaperMints, Belgium.</p>
+  </div>
+</footer>
+</body>
+</html>
