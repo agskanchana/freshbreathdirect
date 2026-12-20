@@ -26,7 +26,7 @@ def money(n):
 
 # --------------------------------------------------------------------------
 # Product data: the single source for cards, product pages, basket and quiz.
-# Prices are Gareth's RRPs (Twist and Strips confirmed 2026-11-18).
+# Prices are Gareth's RRPs (confirmed 2026-12-09: Twist £6.89, Fresh Kit = one of each less 10%, £21.99).
 # --------------------------------------------------------------------------
 CAPS_HOW = [
     ("Pop a pearl on your tongue.", "No water needed, nothing to chew."),
@@ -97,7 +97,7 @@ PRODUCTS = [
          related=["strips-straw", "tube-mint", "spray", "kit"]),
     dict(id="twist", url="product-coolcaps-twist.html", cat="caps", types="caps",
          name="CoolCaps Twist, 60 pearls", card="CoolCaps Twist", h1="CoolCaps Twist", flavour="Mint",
-         pack="Twist-top tube of 60 double pearls", price=6.99, img="picflow/pack-twist.webp",
+         pack="Twist-top tube of 60 double pearls", price=6.89, img="picflow/pack-twist.webp",
          alt="PaperMints CoolCaps Twist tube of 60 pearls",
          short="60 pearls in a twist-top tube. Our biggest pack.",
          lead="Our biggest pack: 60 double pearls in a twist-top tube. One for the gym bag, the car or the office, so you're not running out.",
@@ -150,11 +150,11 @@ PRODUCTS = [
          related=["tube-mint", "strips-mint", "tin", "kit"]),
     dict(id="kit", url="product-fresh-kit.html", cat="kit", types="caps strips spray kit",
          name="Buddy's Fresh Kit", card="Buddy's Fresh Kit", h1="Buddy's Fresh Kit", flavour="Mint and strawberry",
-         pack="One of every PaperMints, 7 packs", price=24.46, img="picflow/kit-all.webp", tile="indigo",
+         pack="One of every PaperMints, 7 packs", price=21.99, img="picflow/kit-all.webp", tile="indigo",
          alt="One of every PaperMints pack together: CoolCaps tubes, tin and Twist, both strips and the mouth spray",
-         flag="Try them all",
-         short="One of every PaperMints. Seven packs in one box.",
-         lead="Can't decide? Get one of everything: four kinds of CoolCaps, both strips and the mouth spray. A great way to find your favourite, and a good gift too.",
+         flag="Save 10%",
+         short="One of every PaperMints. Seven packs in one box, for less than buying them separately.",
+         lead="Can't decide? Get one of everything: four kinds of CoolCaps, both strips and the mouth spray. A great way to find your favourite, a good gift, and cheaper than buying them one by one.",
          chips=["7 packs", "Mint and strawberry", "Sugar free"],
          gallery=[("picflow/kit-all.webp", "Everything in Buddy's Fresh Kit", 1),
                   ("picflow/post-mix.webp", "Mint and strawberry CoolCaps tubes with strawberries and ice", 0),
@@ -164,6 +164,9 @@ PRODUCTS = [
          related=["tin", "twist", "strips-mint", "spray"]),
 ]
 BY_ID = {p["id"]: p for p in PRODUCTS}
+# What the kit would cost bought pack by pack, for the "worth" line on its page.
+KIT_WORTH = round(sum(BY_ID[i]["price"] for i in BY_ID["kit"]["contents"]), 2)
+BY_ID["kit"]["flag"] = "Save " + money(KIT_WORTH - BY_ID["kit"]["price"])  # £2.37 off, about 10%
 CAT = {"caps": ("CoolCaps", "shop.html?cat=caps"), "strips": ("Strips", "shop.html?cat=strips"),
        "spray": ("Mouth Spray", "shop.html?cat=spray"), "kit": ("Bundles", "shop.html")}
 
@@ -183,7 +186,7 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.8c0-.5.2-.8.5-.8z" fill="currentColor"/></symbol>
 </svg>"""
 
-TICKER_ITEMS = ["10% off your first order", "Sugar free", "No chewing", "Alcohol free", "Keto friendly", "Halal", "Fast UK dispatch"]
+TICKER_ITEMS = ["Free UK Tracked 48 delivery on orders over £20", "10% off your first order", "Sugar free", "No chewing", "Alcohol free", "Keto friendly", "Halal"]
 
 NAV = [("shop", "Shop all", "shop.html"), ("caps", "CoolCaps", "shop.html?cat=caps"),
        ("strips", "Strips", "shop.html?cat=strips"), ("spray", "Mouth Spray", "product-mouth-spray.html"),
@@ -229,9 +232,20 @@ def header(active):
       <a href="index.html#trade" class="nav-trade">Trade accounts</a>
     </nav>
     <div class="header-tools">
-      <a class="icon-btn hide-sm" href="shop.html" aria-label="Search the shop"><svg><use href="#i-search"/></svg></a>
+      <button class="icon-btn" type="button" data-search-open aria-expanded="false" aria-controls="site-search" aria-label="Search the shop"><svg><use href="#i-search"/></svg></button>
       <a class="icon-btn hide-sm" href="#" data-soon="Customer accounts" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
       <a class="icon-btn basket" href="basket.html" aria-label="Basket"{" aria-current=\"page\"" if active == "basket" else ""}><svg><use href="#i-bag"/></svg><span class="count" data-basket-count hidden>0</span></a>
+    </div>
+  </div>
+  <div class="search-panel" id="site-search" hidden>
+    <div class="wrap">
+      <form class="search-form" action="shop.html" method="get" role="search">
+        <label class="sr-only" for="site-q">Search the shop</label>
+        <input id="site-q" name="q" type="search" autocomplete="off" placeholder="Search mints, strips, spray…">
+        <button class="btn btn-indigo" type="submit">Search</button>
+        <button class="icon-btn search-close" type="button" data-search-close aria-label="Close search">×</button>
+      </form>
+      <ul class="search-results" data-search-results aria-live="polite"></ul>
     </div>
   </div>
 </header>"""
@@ -256,7 +270,8 @@ FOOTER = f"""<footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="f-brand">
       <img src="{IMG}brand/logo-white.png" alt="Fresh Breath Direct, experts in PaperMints" width="925" height="366" loading="lazy">
-      <p>The UK home of PaperMints. Packed and dispatched from Huntingdon, Cambridgeshire.</p>
+      <p>The UK home of PaperMints. Packed and dispatched by us from Huntingdon, Cambridgeshire.</p>
+      <p class="f-address">Fresh Breath Direct Ltd<br>26 Seathwaite, Huntingdon<br>Cambridgeshire PE29 6UY</p>
     </div>
     <div><h3>Shop</h3><a href="shop.html?cat=caps">CoolCaps</a><a href="shop.html?cat=strips">Strips</a><a href="product-mouth-spray.html">Mouth Spray</a><a href="product-fresh-kit.html">Buddy's Fresh Kit</a><a href="index.html#quiz">Find your fresh</a></div>
     <div><h3>Help</h3><a href="help.html#delivery">Delivery</a><a href="help.html#returns">Returns</a><a href="help.html#allergens">Ingredients and allergens</a><a href="help.html#faq">FAQs</a><a href="help.html#contact">Contact us</a></div>
@@ -330,6 +345,7 @@ def product_page(p):
             for label, v in p["variants"])
         variants = f'\n          <div class="pd-variants" role="group" aria-label="Flavour">{links}</div>'
     chips = "".join(f"<li>{c}</li>" for c in p["chips"])
+    was = f' <s class="pd-was" aria-label="Worth {money(KIT_WORTH)} bought separately">{money(KIT_WORTH)}</s>' if p["cat"] == "kit" else ""
     if p["cat"] == "caps":
         how, allergy = CAPS_HOW, CAPS_ALLERGY
     elif p["cat"] == "strips":
@@ -390,7 +406,7 @@ def product_page(p):
       <div class="kit-grid">
 {items}
       </div>
-      <p class="fine">Worth {money(p["price"])} at RRP. Bundle contents and price to be finalised.</p>
+      <p class="fine">Worth {money(KIT_WORTH)} if you buy the packs one by one. The kit is {money(p["price"])}, so you save {money(KIT_WORTH - p["price"])}.</p>
     </div>
   </section>"""
 
@@ -409,7 +425,7 @@ def product_page(p):
         <p class="pd-kicker">{cat_label if p["cat"] != "kit" else "Bundle"} · {esc(p["flavour"])}</p>
         <h1 class="display">{esc(p["h1"])}</h1>
         <p class="pd-pack">{esc(p["pack"])}</p>
-        <p class="pd-price">{money(p["price"])} <small>RRP inc. VAT</small></p>{variants}
+        <p class="pd-price">{money(p["price"])}{was} <small>inc. VAT</small></p>{variants}
         <p class="pd-lead">{esc(p["lead"])}</p>
         <ul class="pd-chips">{chips}</ul>
         <div class="pd-buy">
@@ -417,7 +433,7 @@ def product_page(p):
           <button class="btn btn-cyan pd-add" type="button" data-add="{p["id"]}" data-qty-from="#qty">Add to basket</button>
         </div>
         <ul class="pd-perks">
-          <li>Packed and dispatched from Huntingdon</li>
+          <li>Free UK Tracked 48 delivery on orders over £20</li>
           <li><a href="#club">10% off your first order</a> when you join Buddy's Fresh Club</li>
           <li>Unopened packs can be returned within 14 days</li>
         </ul>
@@ -425,7 +441,7 @@ def product_page(p):
         <div class="acc">
           <details open><summary>How to use</summary>{how_html}</details>
           <details><summary>Ingredients and allergens</summary>{allergy}</details>
-          <details><summary>Delivery and returns</summary><p>Every order is packed and dispatched from Huntingdon, Cambridgeshire. You'll see the delivery options and prices at checkout, before you pay.</p><p>Unopened packs can be returned within 14 days of delivery. <a href="help.html#returns">Read our returns policy</a>.</p></details>
+          <details><summary>Delivery and returns</summary><p>Royal Mail Tracked 48 is £3.45, and free on orders over £20. Need it sooner? Royal Mail Tracked 24 is £4.95, or £1.50 on orders over £20. We deliver to UK addresses only, packed and dispatched from Huntingdon.</p><p>Unopened packs can be returned within 14 days of delivery. Return postage is paid by you. <a href="help.html#delivery">Delivery</a> and <a href="help.html#returns">returns</a> in full.</p></details>
         </div>
       </div>
     </div>
@@ -467,9 +483,21 @@ def fragment_page(name):
     return page(meta["title"], meta["description"], meta.get("nav", ""), body)
 
 
+SEARCH_WORDS = {
+    "caps": "coolcaps cool caps pearl double pearl capsule",
+    "strips": "strip breath strips film melt tongue paper thin",
+    "spray": "spray mouth spray mist 0% alcohol free",
+    "kit": "kit bundle gift set everything all coolcaps strips spray",
+}
+
+
 def catalog_js():
+    def words(p):
+        return " ".join([p["name"], p["card"], p["pack"], p["short"], p["flavour"], " ".join(p["chips"]),
+                         SEARCH_WORDS[p["cat"]]]).lower()
     data = {p["id"]: {"name": p["name"], "card": p["card"], "pack": p["pack"], "price": p["price"],
-                      "img": IMG + p["img"], "url": p["url"], "tile": p.get("tile", "")} for p in PRODUCTS}
+                      "img": IMG + p["img"], "url": p["url"], "tile": p.get("tile", ""), "search": words(p)}
+            for p in PRODUCTS}
     return ("/* Built by _src/build.py from the product data. Do not edit by hand. */\n"
             "window.FBD_PRODUCTS = " + json.dumps(data, indent=1, ensure_ascii=False) + ";\n")
 

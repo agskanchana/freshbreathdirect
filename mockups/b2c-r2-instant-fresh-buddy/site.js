@@ -4,6 +4,7 @@
   "use strict";
   var P = window.FBD_PRODUCTS || {};
   var KEY = "fbd-basket", CODE_KEY = "fbd-code", DEMO_CODE = "FRESH10";
+  var SHIP_STD = 3.45, FREE_SHIP_OVER = 20; // Royal Mail Tracked 48: £3.45, free on orders over £20
   var memory = { basket: [], code: "" };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -115,23 +116,98 @@
     if (e.key === "Escape" && document.body.classList.contains("nav-open")) closeNav();
   });
 
-  /* ---------- Product filter tabs (home + shop), ?cat= preselects ---------- */
+  /* ---------- Search: header panel with live results, ?q= on the shop page ---------- */
+  function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9%£.]+/g, " ").trim(); }
+  Object.keys(P).forEach(function (id) { P[id].search = norm(P[id].search); });
+  function searchProducts(q) {
+    var words = norm(q).split(" ").filter(Boolean);
+    if (!words.length) return [];
+    return Object.keys(P).filter(function (id) {
+      // match the start of a word, so "mint" finds "mints" but not "PaperMints"
+      var hay = " " + P[id].search;
+      return words.every(function (w) {
+        return hay.indexOf(" " + w) > -1 || (w.length > 3 && w.slice(-1) === "s" && hay.indexOf(" " + w.slice(0, -1)) > -1);
+      });
+    });
+  }
+  var query = (function () {
+    var m = /[?&]q=([^&#]*)/.exec(location.search);
+    try { return m ? decodeURIComponent(m[1].replace(/\+/g, " ")).trim() : ""; } catch (e) { return ""; }
+  })();
+
+  var panel = $("#site-search"), sInput = $("#site-q"), sList = $("[data-search-results]"), sOpen = $("[data-search-open]");
+  var HINT = '<li class="sr-hint">Try: ' + ["Mint", "Strawberry", "Strips", "Spray", "Gift kit"].map(function (w) {
+    return '<button type="button" data-q="' + w + '">' + w + "</button>";
+  }).join("") + "</li>";
+  function srItem(id) {
+    var p = P[id];
+    return '<li><a class="sr-item" href="' + p.url + '"><span class="sr-img ' + p.tile + '"><img src="' + esc(p.img) + '" alt=""></span>' +
+      "<span><b>" + esc(p.card) + "</b><small>" + esc(p.pack) + '</small></span><span class="sr-price">' + money(p.price) + "</span></a></li>";
+  }
+  function paintResults() {
+    var q = sInput.value.trim();
+    if (!q) { sList.innerHTML = HINT; return; }
+    var ids = searchProducts(q);
+    sList.innerHTML = ids.length ? ids.map(srItem).join("")
+      : '<li class="sr-empty">No matches for “' + esc(q) + '”. Try mint, strawberry, strips or spray.</li>';
+  }
+  function openSearch() {
+    panel.hidden = false;
+    sOpen.setAttribute("aria-expanded", "true");
+    closeNav();
+    paintResults();
+    sInput.focus();
+    sInput.select();
+  }
+  function closeSearch(focusBack) {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    sOpen.setAttribute("aria-expanded", "false");
+    if (focusBack) sOpen.focus();
+  }
+  if (panel) {
+    if (query) sInput.value = query;
+    sOpen.addEventListener("click", function () { if (panel.hidden) openSearch(); else closeSearch(true); });
+    sInput.addEventListener("input", paintResults);
+    panel.addEventListener("click", function (e) {
+      var hint = e.target.closest("[data-q]");
+      if (hint) { sInput.value = hint.getAttribute("data-q"); paintResults(); sInput.focus(); return; }
+      if (e.target.closest("[data-search-close]")) closeSearch(true);
+    });
+    panel.querySelector("form").addEventListener("submit", function (e) {
+      if (!sInput.value.trim()) { e.preventDefault(); sInput.focus(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSearch(true); });
+    document.addEventListener("click", function (e) {
+      if (!panel.hidden && !e.target.closest("#site-search") && !e.target.closest("[data-search-open]")) closeSearch(false);
+    });
+  }
+
+  /* ---------- Product filter tabs (home + shop), ?cat= preselects, ?q= narrows ---------- */
   var tabs = $$("[data-filter]");
+  var qIds = query && $("[data-result-count]") ? searchProducts(query) : null;
   function filter(f) {
     var shown = 0;
     tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-filter") === f ? "true" : "false"); });
     $$(".shop .product").forEach(function (p) {
-      var on = f === "all" || p.getAttribute("data-type").split(" ").indexOf(f) > -1;
+      var btn = p.querySelector("[data-add]"), id = btn && btn.getAttribute("data-add");
+      var on = (f === "all" || p.getAttribute("data-type").split(" ").indexOf(f) > -1) && (!qIds || qIds.indexOf(id) > -1);
       p.hidden = !on;
       if (on) shown++;
     });
     var rc = $("[data-result-count]");
-    if (rc) rc.textContent = shown + (shown === 1 ? " product" : " products");
+    if (rc) {
+      rc.textContent = qIds ? shown + (shown === 1 ? " result" : " results") + " for “" + query + "”"
+        : shown + (shown === 1 ? " product" : " products");
+    }
+    var clear = $("[data-search-clear]"), none = $("[data-no-results]");
+    if (clear) clear.hidden = !qIds;
+    if (none) none.hidden = shown > 0;
   }
   if (tabs.length) {
     tabs.forEach(function (tab) { tab.addEventListener("click", function () { filter(tab.getAttribute("data-filter")); }); });
     var m = /[?&]cat=(caps|strips|spray)/.exec(location.search);
-    if (m) filter(m[1]);
+    if (m || qIds) filter(m ? m[1] : "all");
   }
   // On the shop page, format cards filter in place instead of reloading
   $$("[data-filter-link]").forEach(function (a) {
@@ -183,7 +259,13 @@
     $("[data-sum-sub]").textContent = money(sub);
     $("[data-sum-discount-row]").hidden = !discount;
     $("[data-sum-discount]").textContent = "−" + money(discount);
-    $("[data-sum-total]").textContent = money(sub - discount);
+    var goods = Math.round((sub - discount) * 100) / 100;
+    var ship = goods >= FREE_SHIP_OVER ? 0 : SHIP_STD;
+    $("[data-sum-ship]").textContent = ship ? money(ship) : "Free";
+    var nudge = $("[data-ship-nudge]");
+    nudge.textContent = ship ? "Spend " + money(Math.round((FREE_SHIP_OVER - goods) * 100) / 100) + " more for free delivery." : "You've got free UK delivery.";
+    nudge.classList.toggle("free", !ship);
+    $("[data-sum-total]").textContent = money(goods + ship);
     $("[data-club-nudge]").hidden = !!discount;
     if (code === DEMO_CODE) { $("#code").value = code; }
   }

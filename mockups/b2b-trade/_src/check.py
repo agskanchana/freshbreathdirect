@@ -177,10 +177,11 @@ def main():
             url_path = os.path.normpath(os.path.join(ROOT, p["url"]))
             if not os.path.isfile(url_path):
                 errors.append(f"BROKEN URL in catalog.js ({pid}): {p['url']}")
-        # Verify Starter Kit derived retail value = 222.46
+        # Verify Starter Kit retail value = sum of its outers' case RRPs
+        # (tubes 72.00 + strips 54.00 + twist 96.46 + spray 47.88 = 270.34 since Gareth added the spray)
         sk = prods.get("starter-kit")
-        if sk and abs(sk["caseRrp"] - 222.46) > 0.001:
-            errors.append(f"Starter Kit caseRrp expected 222.46, got {sk['caseRrp']}")
+        if sk and abs(sk["caseRrp"] - 270.34) > 0.001:
+            errors.append(f"Starter Kit caseRrp expected 270.34, got {sk['caseRrp']}")
 
     trade_js = open(os.path.join(ROOT, "trade.js"), encoding="utf-8").read()
     for img_ref in re.findall(r"\.\./shared/img/[^\s\"']+", trade_js):

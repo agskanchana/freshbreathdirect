@@ -270,11 +270,13 @@ for p in STANDARD_PRODUCTS:
 BY_ID = {p["id"]: p for p in STANDARD_PRODUCTS}
 
 # Pharmacy Counter Starter Kit (derived totals computed from component outers)
-STARTER_CONTENTS = ["tubes-mint", "strips-mint", "twist"]
+# Gareth 20 Dec: the kit should have the spray (display unit holds 18s CoolCaps, 40s tin, wafers, sprays).
+STARTER_CONTENTS = ["tubes-mint", "strips-mint", "twist", "spray"]
 STARTER_RETAIL = round(sum(BY_ID[i]["case_rrp"] for i in STARTER_CONTENTS), 2)
 STARTER_STD_TRADE = round(sum(BY_ID[i]["price"] for i in STARTER_CONTENTS), 2)
 STARTER_PRICE = 85.00
 STARTER_SAVING = round(STARTER_STD_TRADE - STARTER_PRICE, 2)
+STARTER_POR = round((STARTER_RETAIL / 1.2 - STARTER_PRICE) / (STARTER_RETAIL / 1.2) * 100)
 
 STARTER_KIT = dict(
     id="starter-kit",
@@ -282,7 +284,7 @@ STARTER_KIT = dict(
     name="Pharmacy Counter Starter Kit",
     short="Pharmacy Counter Starter Kit",
     flavour="Fresh Mint",
-    case="3 outers + free display + 50 leaflets",
+    case="4 outers + free display",
     units=sum(BY_ID[i]["units"] for i in STARTER_CONTENTS),
     rrp=None,
     case_rrp=STARTER_RETAIL,
@@ -296,21 +298,22 @@ STARTER_KIT = dict(
     flag="Starter offer",
     img="picflow/man-display.webp",
     alt="Retailer holding the PaperMints counter display unit with stock",
-    lead="Everything a pharmacy, dental practice or independent shop needs to launch PaperMints on the counter in one box. Three full display outers, a free branded counter display unit and 50 customer leaflets.",
-    chips=["3 counter outers", "Free counter display", "50 customer leaflets", "Qualifies for free next-day delivery"],
+    lead="Everything a pharmacy, dental practice or independent shop needs to launch PaperMints on the counter in one box. Four full display outers, including Mouth Spray, plus a free branded counter display unit.",
+    chips=["4 counter outers", "Free counter display", "Qualifies for free next-day delivery"],
     gallery=[
         ("picflow/man-display.webp", "PaperMints counter display unit held by a retailer", 1),
         ("products/display-coolcaps.webp", "CoolCaps 32-tube display box, Fresh Mint", 1),
         ("picflow/display-strips.webp", "PaperMints Breath Strips 24-pack outer, Fresh Mint", 1),
         ("picflow/display-twist.webp", "CoolCaps CoolTwist 14-tube display box", 1),
+        ("picflow/display-spray.webp", "PaperMints Mouth Spray 12-unit display box", 1),
     ],
     contents=STARTER_CONTENTS,
-    margin_text="over 50% margin (POR)",
-    case_short="3 outers + display",
-    margin_cap="Over 50% margin (POR)",
-    margin_short="Over 50% POR",
-    in_case="1 x CoolCaps 32-tube display box (Fresh Mint), 1 x PaperMints Breath Strips 24-pack outer (Fresh Mint), 1 x CoolCaps CoolTwist 14-tube display box, plus a free branded counter display unit and 50 customer leaflets.",
-    tips="Place the counter display beside the till or prescription collection point with leaflets tucked alongside. At £85.00 ex VAT, a single Starter Kit already exceeds the £75.00 free UK next-day delivery threshold.",
+    margin_text=f"{STARTER_POR}% margin (POR)",
+    case_short="4 outers + display",
+    margin_cap=f"{STARTER_POR}% margin (POR)",
+    margin_short=f"{STARTER_POR}% POR",
+    in_case="1 x CoolCaps 32-tube display box (Fresh Mint), 1 x PaperMints Breath Strips 24-pack outer (Fresh Mint), 1 x CoolCaps CoolTwist 14-tube display box, 1 x PaperMints Mouth Spray 12-unit display box, plus a free branded counter display unit.",
+    tips="Place the counter display beside the till or prescription collection point. A single Starter Kit already qualifies for free UK next-day delivery.",
     allergy=KIT_ALLERGY,
     related=["spray", "tin", "strips-straw", "tubes-straw"],
 )
@@ -480,12 +483,13 @@ def starter_band():
       <div>
         <span class="starter-kicker">Hero offer for new accounts</span>
         <h2 class="display">Pharmacy Counter Starter Kit</h2>
-        <p class="starter-lead">A ready-to-sell counter launch in one box: three full display outers plus a free branded counter display unit and 50 customer leaflets.</p>
+        <p class="starter-lead">A ready-to-sell counter launch in one box: four full display outers plus a free branded counter display unit.</p>
         <ul class="starter-list">
           <li>1 × CoolCaps 32-tube display box (Fresh Mint)</li>
           <li>1 × PaperMints Breath Strips 24-pack outer (Fresh Mint)</li>
           <li>1 × CoolCaps CoolTwist 14-tube display box</li>
-          <li>Free branded counter display unit and 50 customer leaflets</li>
+          <li>1 × PaperMints Mouth Spray 12-unit display box</li>
+          <li>Free branded counter display unit</li>
         </ul>
         <div class="starter-nums">
           <div class="starter-stat"><small>Retail value (inc VAT)</small><b>{money(sk["case_rrp"])}</b></div>
@@ -504,7 +508,7 @@ def starter_band():
         <div class="starter-trio">
 {trio}
         </div>
-        <div class="starter-bonus-strip">Includes free branded counter display unit + 50 customer leaflets</div>
+        <div class="starter-bonus-strip">Includes a free branded counter display unit</div>
       </div>
     </div>
   </section>"""
@@ -550,10 +554,10 @@ def trade_shelf(ids=None):
 def qo_row(p):
     is_kit = p["id"] == "starter-kit"
     row_cls = ' class="qo-starter"' if is_kit else ""
-    types = "all caps strips" if is_kit else f'all {p["family"]}'
+    types = "all caps strips spray" if is_kit else f'all {p["family"]}'
     thumb_cls = f' {p["tile"]}' if p.get("tile") else ""
     tag = '<span class="qo-tag">Starter offer</span>' if is_kit else ""
-    sub = "3 display outers + free display + 50 leaflets" if is_kit else f'{FAMILY_LABEL[p["family"]]} · {p["flavour"]}'
+    sub = "4 display outers + free display" if is_kit else f'{FAMILY_LABEL[p["family"]]} · {p["flavour"]}'
 
     if is_kit:
         rrp_cell = f'<span class="qo-num">{money(p["case_rrp"])}<small>Retail value inc VAT</small></span>'
@@ -645,16 +649,16 @@ def product_page(p):
 
     if is_kit:
         public_stats = (
-            f'<div><small>Case contents</small><b>3 display outers + display + 50 leaflets</b></div>'
+            f'<div><small>Case contents</small><b>4 display outers + free display</b></div>'
             f'<div><small>Retail value (inc VAT)</small><b>{money(p["case_rrp"])}</b></div>'
             f'<div><small>Retailer margin</small><b>{esc(p["margin_cap"])}</b></div>'
         )
         trade_pricing = f"""          <div class="tp-trade trade-only">
             <div class="tp-main-price"><strong>{money(p["price"])}</strong> <span>ex VAT per kit</span></div>
-            <div class="tp-tier5"><b>Save {money(p["saving"])} ex VAT</b> compared with buying the three outers separately ({money(p["std_trade"])} ex VAT).</div>
+            <div class="tp-tier5"><b>Save {money(p["saving"])} ex VAT</b> compared with buying the four outers separately ({money(p["std_trade"])} ex VAT).</div>
           </div>"""
-        starter_banner = '<p class="starter-hero-note">Includes a free counter display unit and 50 customer leaflets.</p><span class="tbc">TBC: exact flavours included in the Starter Kit to confirm.</span>'
-        display_perk = "Includes a free branded counter display unit and 50 customer leaflets"
+        starter_banner = '<p class="starter-hero-note">Includes a free branded counter display unit.</p><span class="tbc">TBC: exact flavours included in the Starter Kit to confirm.</span>'
+        display_perk = "Includes a free branded counter display unit"
         buy_btn_label = "Add Starter Kit to order"
         kicker = "Starter offer · Fresh Mint"
     else:
@@ -672,6 +676,8 @@ def product_page(p):
         starter_banner = ""
         cat_word = {"caps": "CoolCaps", "strips": "Breath Strips", "spray": "Mouth Spray"}[p["family"]]
         display_perk = f"Counts as your {cat_word} outer towards a free counter display unit"
+        if p["line"] == "twist":  # the display unit holds 18s tubes and 40s tins only
+            display_perk = "Comes in its own 14-tube display box (not part of the free counter display offer)"
         buy_btn_label = "Add to order"
         kicker = f'{FAMILY_LABEL[p["family"]]} · {p["flavour"]}'
 
@@ -697,7 +703,6 @@ def product_page(p):
       <div class="sk-grid">
 {kit_cards}
         <div class="sk-bonus"><b>Free counter display</b><span>Branded counter display unit included at £0.00</span></div>
-        <div class="sk-bonus"><b>50 customer leaflets</b><span>Ready for pharmacy and dental counters</span></div>
       </div>
 
       <div class="sk-breakdown">
@@ -716,12 +721,6 @@ def product_page(p):
 {breakdown_rows}
               <tr>
                 <th scope="row">Branded counter display unit</th>
-                <td>Included</td>
-                <td>Included</td>
-                <td>£0.00</td>
-              </tr>
-              <tr>
-                <th scope="row">50 customer leaflets</th>
                 <td>Included</td>
                 <td>Included</td>
                 <td>£0.00</td>

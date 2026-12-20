@@ -10,3 +10,12 @@ mockups/shared/img/gen/**/*.png
 
 # PaperMints Picflow downloads (licensed brand material, local only)
 /picflow/
+
+# Design zip for sharing (built locally, not published)
+/fresh-breath-direct-b2c-design.zip
+
+# Internal working notes and briefs (client discussion, not for the public Pages site)
+/mockups/b2b-trade/BRIEF.md
+/wp/*.md
+/wp/legal/TO-CONFIRM.md
+/wp/legal/source/

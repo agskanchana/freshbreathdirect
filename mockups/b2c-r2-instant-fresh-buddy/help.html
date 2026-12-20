@@ -29,8 +29,8 @@
 <a class="skip" href="#top">Skip to content</a>
 <div class="ticker" aria-label="Offers and product promises">
   <div class="ticker-track">
-    <span>10% off your first order</span><span>Sugar free</span><span>No chewing</span><span>Alcohol free</span><span>Keto friendly</span><span>Halal</span><span>Fast UK dispatch</span>
-    <span aria-hidden="true">10% off your first order</span><span aria-hidden="true">Sugar free</span><span aria-hidden="true">No chewing</span><span aria-hidden="true">Alcohol free</span><span aria-hidden="true">Keto friendly</span><span aria-hidden="true">Halal</span><span aria-hidden="true">Fast UK dispatch</span>
+    <span>Free UK Tracked 48 delivery on orders over £20</span><span>10% off your first order</span><span>Sugar free</span><span>No chewing</span><span>Alcohol free</span><span>Keto friendly</span><span>Halal</span>
+    <span aria-hidden="true">Free UK Tracked 48 delivery on orders over £20</span><span aria-hidden="true">10% off your first order</span><span aria-hidden="true">Sugar free</span><span aria-hidden="true">No chewing</span><span aria-hidden="true">Alcohol free</span><span aria-hidden="true">Keto friendly</span><span aria-hidden="true">Halal</span>
   </div>
 </div>
 
@@ -47,9 +47,20 @@
       <a href="index.html#trade" class="nav-trade">Trade accounts</a>
     </nav>
     <div class="header-tools">
-      <a class="icon-btn hide-sm" href="shop.html" aria-label="Search the shop"><svg><use href="#i-search"/></svg></a>
+      <button class="icon-btn" type="button" data-search-open aria-expanded="false" aria-controls="site-search" aria-label="Search the shop"><svg><use href="#i-search"/></svg></button>
       <a class="icon-btn hide-sm" href="#" data-soon="Customer accounts" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
       <a class="icon-btn basket" href="basket.html" aria-label="Basket"><svg><use href="#i-bag"/></svg><span class="count" data-basket-count hidden>0</span></a>
+    </div>
+  </div>
+  <div class="search-panel" id="site-search" hidden>
+    <div class="wrap">
+      <form class="search-form" action="shop.html" method="get" role="search">
+        <label class="sr-only" for="site-q">Search the shop</label>
+        <input id="site-q" name="q" type="search" autocomplete="off" placeholder="Search mints, strips, spray…">
+        <button class="btn btn-indigo" type="submit">Search</button>
+        <button class="icon-btn search-close" type="button" data-search-close aria-label="Close search">×</button>
+      </form>
+      <ul class="search-results" data-search-results aria-live="polite"></ul>
     </div>
   </div>
 </header>
@@ -79,13 +90,25 @@
       <div class="help-body">
         <div class="help-sec" id="delivery">
           <h2 class="display">Delivery</h2>
-          <p>Every order is packed and dispatched by us from Huntingdon, Cambridgeshire. We deliver anywhere in the UK.</p>
-          <p>You'll see the delivery options, prices and expected delivery dates at checkout, before you pay. We'll email you to confirm your order.</p>
+          <p>Every order is packed and dispatched by us from Huntingdon, Cambridgeshire, by Royal Mail. We deliver to UK addresses only.</p>
+          <div class="table-wrap">
+            <table class="allergen-table delivery-table">
+              <thead><tr><th scope="col">Delivery</th><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Orders over £20</th><td>Royal Mail Tracked 48</td><td><b>Free</b></td></tr>
+                <tr><th scope="row">Orders under £20</th><td>Royal Mail Tracked 48</td><td>£3.45</td></tr>
+                <tr><th scope="row">Express, orders over £20</th><td>Royal Mail Tracked 24</td><td>£1.50</td></tr>
+                <tr><th scope="row">Express, orders under £20</th><td>Royal Mail Tracked 24</td><td>£4.95</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>You'll choose your delivery at checkout, before you pay. We'll email you to confirm your order, with tracking once it's on its way.</p>
         </div>
 
         <div class="help-sec" id="returns">
           <h2 class="display">Returns</h2>
-          <p>Changed your mind? You can return unopened packs within 14 days of delivery for a full refund. Just <a href="#contact">get in touch</a> first and we'll tell you where to send them.</p>
+          <p>Changed your mind? You can return unopened packs within 14 days of delivery for a full refund of the packs. Just <a href="#contact">get in touch</a> first and we'll tell you where to send them.</p>
+          <p>Return postage is paid by you. If you send back a whole order, we also refund the standard delivery charge. <a href="#contact">Get in touch</a> first and we'll explain how.</p>
           <p>For hygiene reasons we can't take back packs that have been opened, unless they're faulty. If anything arrives damaged or isn't right, contact us and we'll sort it out.</p>
         </div>
 
@@ -130,7 +153,8 @@
             <div class="contact-card">
               <img src="../shared/img/web/buddy-coffee.webp" alt="" aria-hidden="true" loading="lazy">
               <h3>Fresh Breath Direct Ltd</h3>
-              <p>Huntingdon, Cambridgeshire<br>United Kingdom</p>
+              <p>26 Seathwaite, Huntingdon<br>Cambridgeshire PE29 6UY<br>United Kingdom</p>
+              <p><a href="mailto:info@freshbreathdirect.co.uk">info@freshbreathdirect.co.uk</a></p>
               <p>We read every message and reply as soon as we can.</p>
               <p><b>Trade enquiry?</b> <a href="index.html#trade">Visit trade accounts</a>.</p>
             </div>
@@ -145,7 +169,8 @@
   <div class="wrap footer-grid">
     <div class="f-brand">
       <img src="../shared/img/brand/logo-white.png" alt="Fresh Breath Direct, experts in PaperMints" width="925" height="366" loading="lazy">
-      <p>The UK home of PaperMints. Packed and dispatched from Huntingdon, Cambridgeshire.</p>
+      <p>The UK home of PaperMints. Packed and dispatched by us from Huntingdon, Cambridgeshire.</p>
+      <p class="f-address">Fresh Breath Direct Ltd<br>26 Seathwaite, Huntingdon<br>Cambridgeshire PE29 6UY</p>
     </div>
     <div><h3>Shop</h3><a href="shop.html?cat=caps">CoolCaps</a><a href="shop.html?cat=strips">Strips</a><a href="product-mouth-spray.html">Mouth Spray</a><a href="product-fresh-kit.html">Buddy's Fresh Kit</a><a href="index.html#quiz">Find your fresh</a></div>
     <div><h3>Help</h3><a href="help.html#delivery">Delivery</a><a href="help.html#returns">Returns</a><a href="help.html#allergens">Ingredients and allergens</a><a href="help.html#faq">FAQs</a><a href="help.html#contact">Contact us</a></div>

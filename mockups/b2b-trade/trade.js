@@ -80,7 +80,7 @@
       if (p.id === "starter-kit") hasStarter = true;
       if (p.family === "spray") hasSpray = true;
       if (p.family === "strips") hasStrips = true;
-      if (p.family === "caps") hasCaps = true;
+      if (p.family === "caps" && p.line !== "twist") hasCaps = true; // display holds 18s tubes + 40s tins
 
       var lineQty = lineCounts[p.line] || 0;
       var tierApplied = !!(p.price5 && lineQty >= RULES.tierQty);
@@ -117,18 +117,18 @@
     if (qualifiesByMix) {
       displayMsg = "Free counter display unit included with your order.";
     } else if (hasStarter) {
-      displayMsg = "Your Pharmacy Counter Starter Kit includes a free counter display unit and 50 customer leaflets.";
+      displayMsg = "Your Pharmacy Counter Starter Kit includes a free counter display unit.";
     } else if (cases > 0) {
       var missing = [];
       if (!hasSpray) missing.push("a Mouth Spray outer");
       if (!hasStrips) missing.push("a Breath Strips outer");
-      if (!hasCaps) missing.push("a CoolCaps outer");
+      if (!hasCaps) missing.push("a CoolCaps tube or tin outer");
       if (missing.length === 1) {
         displayMsg = "You're 1 outer away from a free counter display: add " + missing[0] + ".";
       } else if (missing.length === 2) {
         displayMsg = "You're 2 outers away from a free counter display: add " + missing[0] + " and " + missing[1] + ".";
       } else {
-        displayMsg = "Add 1 outer each of Mouth Spray, Breath Strips and CoolCaps for a free counter display.";
+        displayMsg = "Add 1 outer each of Mouth Spray, Breath Strips and CoolCaps (tubes or tin) for a free counter display.";
       }
     }
 
@@ -422,7 +422,7 @@
       if (freeNote) {
         freeNote.textContent = o.qualifiesByMix
           ? "Qualified with Mouth Spray, Breath Strips and CoolCaps outers"
-          : "Included with your Pharmacy Counter Starter Kit (plus 50 customer leaflets)";
+          : "Included with your Pharmacy Counter Starter Kit";
       }
     }
 

@@ -14,7 +14,10 @@
   <section class="shop shop-page" id="shop">
     <div class="wrap">
       <div class="section-head">
-        <p class="result-count" data-result-count aria-live="polite">8 products</p>
+        <div class="search-note">
+          <p class="result-count" data-result-count aria-live="polite">8 products</p>
+          <a href="shop.html" data-search-clear hidden>Clear search</a>
+        </div>
         <div class="tabs" role="tablist" aria-label="Filter products">
           <button role="tab" aria-selected="true" data-filter="all">All</button>
           <button role="tab" aria-selected="false" data-filter="caps">CoolCaps</button>
@@ -23,6 +26,11 @@
         </div>
       </div>
 <!--shelf-->
+      <div class="no-results" data-no-results hidden>
+        <img src="../shared/img/web/buddy-zen.webp" alt="" aria-hidden="true">
+        <p>Nothing matches that search. Try mint, strawberry, strips or spray.</p>
+        <a class="btn btn-cyan" href="shop.html">See all products</a>
+      </div>
     </div>
   </section>
 

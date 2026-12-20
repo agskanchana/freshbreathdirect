@@ -29,8 +29,8 @@
 <a class="skip" href="#top">Skip to content</a>
 <div class="ticker" aria-label="Offers and product promises">
   <div class="ticker-track">
-    <span>10% off your first order</span><span>Sugar free</span><span>No chewing</span><span>Alcohol free</span><span>Keto friendly</span><span>Halal</span><span>Fast UK dispatch</span>
-    <span aria-hidden="true">10% off your first order</span><span aria-hidden="true">Sugar free</span><span aria-hidden="true">No chewing</span><span aria-hidden="true">Alcohol free</span><span aria-hidden="true">Keto friendly</span><span aria-hidden="true">Halal</span><span aria-hidden="true">Fast UK dispatch</span>
+    <span>Free UK Tracked 48 delivery on orders over £20</span><span>10% off your first order</span><span>Sugar free</span><span>No chewing</span><span>Alcohol free</span><span>Keto friendly</span><span>Halal</span>
+    <span aria-hidden="true">Free UK Tracked 48 delivery on orders over £20</span><span aria-hidden="true">10% off your first order</span><span aria-hidden="true">Sugar free</span><span aria-hidden="true">No chewing</span><span aria-hidden="true">Alcohol free</span><span aria-hidden="true">Keto friendly</span><span aria-hidden="true">Halal</span>
   </div>
 </div>
 
@@ -47,9 +47,20 @@
       <a href="index.html#trade" class="nav-trade">Trade accounts</a>
     </nav>
     <div class="header-tools">
-      <a class="icon-btn hide-sm" href="shop.html" aria-label="Search the shop"><svg><use href="#i-search"/></svg></a>
+      <button class="icon-btn" type="button" data-search-open aria-expanded="false" aria-controls="site-search" aria-label="Search the shop"><svg><use href="#i-search"/></svg></button>
       <a class="icon-btn hide-sm" href="#" data-soon="Customer accounts" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
       <a class="icon-btn basket" href="basket.html" aria-label="Basket" aria-current="page"><svg><use href="#i-bag"/></svg><span class="count" data-basket-count hidden>0</span></a>
+    </div>
+  </div>
+  <div class="search-panel" id="site-search" hidden>
+    <div class="wrap">
+      <form class="search-form" action="shop.html" method="get" role="search">
+        <label class="sr-only" for="site-q">Search the shop</label>
+        <input id="site-q" name="q" type="search" autocomplete="off" placeholder="Search mints, strips, spray…">
+        <button class="btn btn-indigo" type="submit">Search</button>
+        <button class="icon-btn search-close" type="button" data-search-close aria-label="Close search">×</button>
+      </form>
+      <ul class="search-results" data-search-results aria-live="polite"></ul>
     </div>
   </div>
 </header>
@@ -79,7 +90,8 @@
         </div>
         <div class="sum-row"><span>Subtotal</span><span data-sum-sub>£0.00</span></div>
         <div class="sum-row sum-discount" data-sum-discount-row hidden><span>Fresh Club 10% off</span><span data-sum-discount>−£0.00</span></div>
-        <div class="sum-row"><span>Delivery</span><span>Calculated at checkout</span></div>
+        <div class="sum-row"><span>Delivery <small>Royal Mail Tracked 48</small></span><span data-sum-ship>£3.45</span></div>
+        <p class="ship-nudge" data-ship-nudge aria-live="polite"></p>
         <div class="sum-row sum-total"><span>Total</span><span data-sum-total>£0.00</span></div>
         <form class="code-form" data-code-form>
           <label class="sr-only" for="code">Discount code</label>
@@ -88,7 +100,7 @@
         </form>
         <p class="code-msg" data-code-msg aria-live="polite"></p>
         <a class="btn btn-cyan btn-checkout" href="#" data-soon="Secure checkout">Checkout</a>
-        <p class="sum-note">Secure checkout. Packed and dispatched from Huntingdon.</p>
+        <p class="sum-note">Secure checkout. Need it sooner? Choose Tracked 24 at checkout: £4.95, or £1.50 on orders over £20.</p>
       </aside>
     </div>
   </div>
@@ -113,8 +125,8 @@
           <button class="btn btn-indigo" type="button" data-add="spray">Add to basket</button>
         </article>
         <article class="product product-bundle" data-type="caps strips spray kit">
-          <a class="p-link" href="product-fresh-kit.html"><div class="p-tile p-tile-indigo"><img src="../shared/img/picflow/kit-all.webp" alt="One of every PaperMints pack together: CoolCaps tubes, tin and Twist, both strips and the mouth spray" loading="lazy"><span class="price-sticker long">£24.46</span><span class="flag">Try them all</span><img class="kit-buddy" src="../shared/img/web/buddy-thumbs.webp" alt="" aria-hidden="true"></div><h3>Buddy&#x27;s Fresh Kit</h3></a>
-          <p>One of every PaperMints. Seven packs in one box.</p>
+          <a class="p-link" href="product-fresh-kit.html"><div class="p-tile p-tile-indigo"><img src="../shared/img/picflow/kit-all.webp" alt="One of every PaperMints pack together: CoolCaps tubes, tin and Twist, both strips and the mouth spray" loading="lazy"><span class="price-sticker long">£21.99</span><span class="flag">Save £2.37</span><img class="kit-buddy" src="../shared/img/web/buddy-thumbs.webp" alt="" aria-hidden="true"></div><h3>Buddy&#x27;s Fresh Kit</h3></a>
+          <p>One of every PaperMints. Seven packs in one box, for less than buying them separately.</p>
           <button class="btn btn-cyan" type="button" data-add="kit">Add to basket</button>
         </article>
       </div>
@@ -141,7 +153,8 @@
   <div class="wrap footer-grid">
     <div class="f-brand">
       <img src="../shared/img/brand/logo-white.png" alt="Fresh Breath Direct, experts in PaperMints" width="925" height="366" loading="lazy">
-      <p>The UK home of PaperMints. Packed and dispatched from Huntingdon, Cambridgeshire.</p>
+      <p>The UK home of PaperMints. Packed and dispatched by us from Huntingdon, Cambridgeshire.</p>
+      <p class="f-address">Fresh Breath Direct Ltd<br>26 Seathwaite, Huntingdon<br>Cambridgeshire PE29 6UY</p>
     </div>
     <div><h3>Shop</h3><a href="shop.html?cat=caps">CoolCaps</a><a href="shop.html?cat=strips">Strips</a><a href="product-mouth-spray.html">Mouth Spray</a><a href="product-fresh-kit.html">Buddy's Fresh Kit</a><a href="index.html#quiz">Find your fresh</a></div>
     <div><h3>Help</h3><a href="help.html#delivery">Delivery</a><a href="help.html#returns">Returns</a><a href="help.html#allergens">Ingredients and allergens</a><a href="help.html#faq">FAQs</a><a href="help.html#contact">Contact us</a></div>
